@@ -1,0 +1,9 @@
+# Contraseña de la demo: solo en local, nunca en git
+.demo-password
+
+# Imágenes originales descargadas de thecookielab.es (no se sirven)
+_source/
+
+.claude/
+.DS_Store
+__pycache__/
