@@ -734,7 +734,10 @@
   if (PAGE === 'home') initHome();
   if (PAGE === 'franquicias') initFranchise();
   // Con la demo bloqueada, la intro espera a que se introduzca la contraseña
-  const start = () => { lenis && lenis.start(); preload(() => { heroIntro(); franchiseIntro(); }); window.ScrollTrigger && ScrollTrigger.refresh(); };
+  // Módulos de página (about.js, press.js): usan window.LAB_LENIS y esperan a 'lab:ready'
+  window.LAB_LENIS = lenis;
+  const ready = () => { window.LAB_READY = true; dispatchEvent(new Event('lab:ready')); };
+  const start = () => { lenis && lenis.start(); preload(() => { heroIntro(); franchiseIntro(); ready(); }); window.ScrollTrigger && ScrollTrigger.refresh(); };
   if (window.LAB_LOCKED) { lenis && lenis.stop(); addEventListener('lab:unlock', start, { once: true }); }
   else start();
   if (hasGsap) {
