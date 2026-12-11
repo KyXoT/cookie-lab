@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Cookie Lab · American cookies in Madrid</title>
+  <meta name="description" content="Real American cookies from family recipes, the best chocolate and free-range eggs. Build your box or visit one of our 9 stores in Madrid.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="es" href="https://kyxot.github.io/cookie-lab/">
+  <link rel="alternate" hreflang="en" href="https://kyxot.github.io/cookie-lab/en/">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="preload" as="image" href="../assets/img/cookies/original-chip-pecan.png">
+  <link rel="stylesheet" href="../assets/css/lang.css?v=1">
+  <link rel="stylesheet" href="../assets/css/en.css?v=1">
+  <script src="../assets/js/i18n.js?v=2"></script>
+  <script src="../assets/js/gate.js?v=5"></script>
+</head>
+<body class="is-loading" data-page="home">
+
+<div class="demo-bar" data-demo-bar role="region" aria-label="Demo notice">
+  <p><b>Demo</b> · The Cookie Lab redesign<span class="demo-bar__more"> by Falkoner Studios. Orders and forms aren’t actually sent.</span></p>
+  <button type="button" data-demo-close aria-label="Close demo notice">×</button>
+</div>
+
+<!-- Preloader: el horno se precalienta -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <img class="preloader__cookie" src="../assets/img/cookies/original-chip-pecan.png" alt="">
+    <p class="label">Preheating the oven</p>
+    <p class="preloader__temp"><span data-temp>0</span><small>°C</small></p>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="hdr">
+  <a class="hdr__logo" href="index.html" aria-label="The Cookie Lab, home"><img src="../assets/img/logo.png" alt="The Cookie Lab" width="150" height="41"></a>
+  <nav class="hdr__nav" aria-label="Main">
+    <a href="#carta">Menu</a>
+    <a href="#caja">Build your box</a>
+    <a href="#tiendas">Stores</a>
+    <a href="nosotros.html">About us</a>
+    <a href="franquicias.html">Franchising</a>
+  </nav>
+  <div class="hdr__lang" data-lang-switch></div>
+  <button class="hdr__cart magnetic" type="button" data-cart-open>
+    <span>Order</span><span class="cart-count" data-cart-count>0</span>
+  </button>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__stage">
+      <p class="label hero__label">American bakery · Madrid · 9 stores</p>
+      <h1 class="hero__title">
+        <span class="hero__line hero__line--a"><span>American</span></span>
+        <span class="hero__line hero__line--b"><span>cookies</span></span>
+      </h1>
+
+      <div class="hero__cookie" data-cookie>
+        <div class="hero__spin">
+          <div class="half half--l"><img src="../assets/img/cookies/original-chip-pecan.png" alt="Original Chocolate Chip Pecan cookie"></div>
+          <div class="half half--r"><img src="../assets/img/cookies/original-chip-pecan.png" alt=""></div>
+        </div>
+        <div class="hero__crumbs" data-crumbs></div>
+      </div>
+
+      <div class="hero__reveal" aria-hidden="true">
+        <p class="hero__reveal-big">Quality ingredients: <em>every one.</em></p>
+        <p class="hero__reveal-small">And some seriously good recipes.</p>
+      </div>
+
+      <div class="hero__foot">
+        <div class="toa-seal toa-seal--ribbon-sm">
+          <svg class="toa-seal__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><path id="toa-ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#toa-ring">The American grocery stores ★</textPath></text></svg>
+          <span class="toa-seal__core"><span class="toa-seal__star" aria-hidden="true">★</span><span class="toa-seal__kicker">From the founders of</span> <span class="toa-seal__name">Taste of America</span><span class="sr-only">, the American grocery stores</span></span>
+        </div>
+        <p class="hero__lead">Recipes from American family kitchens, the best chocolate and local free-range eggs. A taste of home, baked fresh in Madrid.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--dark magnetic" href="#caja">Build your box</a>
+          <a class="btn btn--ghost magnetic" href="#tiendas">Find a store</a>
+        </div>
+      </div>
+      <p class="label hero__scroll">Scroll to break it in half</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="Flavors">
+    <div class="marquee__track" data-marquee></div>
+  </section>
+
+  <!-- RECETA -->
+  <section class="recipe" id="receta">
+    <header class="recipe__head">
+      <p class="label">How it’s made</p>
+      <h2 class="h2">From bowl<br>to box.</h2>
+    </header>
+    <div class="recipe__oven">
+      <div class="oven">
+        <svg class="oven__dial" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" class="oven__track"/>
+          <circle cx="100" cy="100" r="92" class="oven__progress" data-oven-progress/>
+        </svg>
+        <img class="oven__cookie" data-oven-cookie src="../assets/img/cookies/milk-chip.png" alt="Milk Chocolate Chip cookie baking">
+        <p class="oven__temp"><span data-oven-temp>20</span><small>°C</small></p>
+      </div>
+    </div>
+    <div class="recipe__steps">
+      <article class="step">
+        <p class="label step__n">Step 1 · The recipe</p>
+        <h3 class="h3">Handed down, not made up.</h3>
+        <p>Recipes passed down through generations of American families, plus a few we picked up in New York bakeries.</p>
+      </article>
+      <article class="step">
+        <p class="label step__n">Step 2 · The ingredients</p>
+        <h3 class="h3">Only the good stuff.</h3>
+        <p>Each one chosen for where it comes from.</p>
+        <ul class="ingr" role="list">
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-harina"/></svg><span class="ingr__text"><strong class="ingr__name">Flour</strong> <span class="ingr__origin">Extra-grade Spanish pastry flour</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-chocolate"/></svg><span class="ingr__text"><strong class="ingr__name">Chocolate</strong> <span class="ingr__origin">Guittard, from San Francisco</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-vainilla"/></svg><span class="ingr__text"><strong class="ingr__name">Vanilla</strong> <span class="ingr__origin">Nielsen-Massey, from Madagascar</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-azucar"/></svg><span class="ingr__text"><strong class="ingr__name">Brown sugar</strong> <span class="ingr__origin">tropical</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-canela"/></svg><span class="ingr__text"><strong class="ingr__name">Cinnamon</strong> <span class="ingr__origin">from Vietnam</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-pecana"/></svg><span class="ingr__text"><strong class="ingr__name">Pecans</strong> <span class="ingr__origin">from Georgia</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-leche"/></svg><span class="ingr__text"><strong class="ingr__name">Fresh milk</strong> <span class="ingr__origin">from a local farm</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-mantequilla"/></svg><span class="ingr__text"><strong class="ingr__name">Butter</strong> <span class="ingr__origin">premium, from a local farm</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="../assets/img/icons/ingredients.svg#ing-huevo"/></svg><span class="ingr__text"><strong class="ingr__name">Eggs</strong> <span class="ingr__origin">local and free-range</span></span></li>
+        </ul>
+        <a class="ingr__more" href="nosotros.html#ingredientes">Where each one comes from <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="step">
+        <p class="label step__n">Step 3 · The oven</p>
+        <h3 class="h3">Thick. Soft in the middle.</h3>
+        <p>A real American cookie: big, golden at the edges and soft in the center. No thin, crispy biscuits here.</p>
+      </article>
+      <article class="step">
+        <p class="label step__n">Step 4 · The box</p>
+        <h3 class="h3">For you. Or to gift.</h3>
+        <p>Fresh from the oven at any of our stores, or in boxes of 4, 6 or 12 to take home or ship.</p>
+        <a class="btn btn--amber magnetic" href="#caja">Build your box</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="menu" id="carta">
+    <div class="menu__pin">
+      <header class="menu__head">
+        <p class="label">The menu</p>
+        <h2 class="h2">Ten formulas.<br>Zero diet.</h2>
+        <p class="menu__sub">€4.40 each. Drag to see them all.</p>
+      </header>
+      <div class="menu__viewport">
+        <div class="menu__track" data-menu-track></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRENSA (franja) -->
+  <a class="presstrip" href="nosotros.html#prensa" aria-label="As seen in Vogue, Elle, ¡Hola!, Time Out and 30 more. See the press">
+    <span class="presstrip__label label">As seen in</span>
+    <span class="presstrip__viewport" aria-hidden="true"><span class="presstrip__track"><span class="presstrip__item">Vogue</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Elle</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">¡Hola!</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Time Out</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Esquire</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">El Confidencial</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Expansión</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Telva</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Cosmopolitan</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">InStyle</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">El Economista</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Elle Gourmet</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Emprendedores</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">El Periódico</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Guía del Ocio</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Le Cool Madrid</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Vogue</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Elle</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">¡Hola!</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Time Out</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Esquire</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">El Confidencial</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Expansión</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Telva</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Cosmopolitan</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">InStyle</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">El Economista</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Elle Gourmet</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Emprendedores</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">El Periódico</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Guía del Ocio</span><img src="../assets/img/cookies/milk-chip.png" alt=""><span class="presstrip__item">Le Cool Madrid</span><img src="../assets/img/cookies/milk-chip.png" alt=""></span></span>
+    <span class="presstrip__cta">See the press ↗</span>
+  </a>
+
+  <!-- ARMA TU CAJA -->
+  <section class="builder" id="caja">
+    <header class="builder__head">
+      <p class="label">Build your box</p>
+      <h2 class="h2">Your box,<br>your rules.</h2>
+    </header>
+    <div class="builder__grid">
+      <div class="builder__stage">
+        <div class="box" data-box data-size="6">
+          <div class="box__lid"><span>The Cookie Lab</span><span>Take a cookie, just in case</span></div>
+          <div class="box__inner"><div class="box__grid" data-box-grid></div></div>
+          <div class="box__ribbon" aria-hidden="true"><span></span><span></span><i></i></div>
+        </div>
+        <p class="label builder__count" data-box-count>0 / 6 cookies</p>
+      </div>
+
+      <div class="builder__controls">
+        <fieldset class="sizes">
+          <legend class="label">1 · Size</legend>
+          <div class="sizes__opts" data-sizes>
+            <button type="button" data-size="4"><b>4</b><span>€14.90</span></button>
+            <button type="button" data-size="6" aria-pressed="true"><b>6</b><span>€21.90</span></button>
+            <button type="button" data-size="12"><b>12</b><span>€39.90</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="flavors">
+          <legend class="label">2 · Fill it up (tap to add)</legend>
+          <div class="flavors__grid" data-flavors></div>
+        </fieldset>
+
+        <div class="builder__tools">
+          <button type="button" class="link-btn" data-box-random>Surprise me</button>
+          <button type="button" class="link-btn" data-box-clear>Empty the box</button>
+          <label class="gift"><input type="checkbox" data-gift> <span>It’s a gift</span></label>
+        </div>
+
+        <button type="button" class="btn btn--dark btn--block" data-box-add disabled>6 more cookies to go</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIDAD -->
+  <section class="xmas" id="navidad">
+    <canvas class="xmas__sugar" data-sugar aria-hidden="true"></canvas>
+    <div class="xmas__grid">
+      <div class="xmas__copy">
+        <p class="label label--fresa">Limited edition</p>
+        <h2 class="h2">Christmas Box<br>USA Pecan.</h2>
+        <p>Four cookies, pecans grown in the American South and a recipe booklet for baking at home.</p>
+        <div class="countdown" data-countdown aria-live="polite">
+          <p class="label">Christmas Eve in</p>
+          <div class="countdown__nums"><span data-cd="d">--</span><i>d</i><span data-cd="h">--</span><i>h</i><span data-cd="m">--</span><i>m</i><span data-cd="s">--</span><i>s</i></div>
+        </div>
+        <div class="xmas__buy">
+          <p class="price price--xl">€19.50</p>
+          <button type="button" class="btn btn--fresa magnetic" data-add-xmas>Add to order</button>
+        </div>
+      </div>
+      <div class="xmas__visual">
+        <img class="xmas__box" src="../assets/img/navidad-box.png" alt="USA Pecan Christmas Box with cookies, a bag of pecans and a recipe booklet" loading="lazy">
+        <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+          <circle cx="100" cy="100" r="96"/>
+          <text><textPath href="#circ">LIMITED EDITION · CHRISTMAS 2026 · LIMITED EDITION · </textPath></text>
+          <text x="100" y="112" text-anchor="middle" class="sticker__mid">€19.50</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÁS QUE COOKIES -->
+  <section class="bakery" id="bakery">
+    <header class="bakery__head">
+      <p class="label">American bakery</p>
+      <h2 class="h2">Not just<br>cookies.</h2>
+    </header>
+    <div class="stack">
+      <article class="stack__card" style="--i:0">
+        <img src="../assets/img/photos/bagel-neon.jpg" alt="Pulled pork bagel with a beer under the American Bakery neon sign" loading="lazy">
+        <div class="stack__text"><p class="label">Bagels</p><h3 class="h3">Pulled pork, cream cheese, or butter and jam.</h3></div>
+      </article>
+      <article class="stack__card" style="--i:1">
+        <img src="../assets/img/photos/cinnamon-rolls.jpg" alt="Cinnamon rolls with pecans" loading="lazy">
+        <div class="stack__text"><p class="label">Cinnamon rolls</p><h3 class="h3">Glazed, with pecans. Best served warm.</h3></div>
+      </article>
+      <article class="stack__card stack__card--type" style="--i:2">
+        <div class="stack__type">
+          <p class="label">Cheesecakes &amp; cakes</p>
+          <ul>
+            <li>NY Plain Cheesecake</li><li>NY Strawberry Cheesecake</li><li>NY Oreo Cheesecake</li>
+            <li>Red Velvet Cake</li><li>Carrot Cake</li><li>Guittard Chocolate Fudge Cake</li>
+          </ul>
+        </div>
+      </article>
+      <article class="stack__card" style="--i:3">
+        <img src="../assets/img/photos/milk-table.jpg" alt="Cookies and a glass of milk on the store counter" loading="lazy">
+        <div class="stack__text"><p class="label">With your coffee</p><h3 class="h3">Guittard brownies and Rice Krispie Treats with Froot Loops.</h3></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIENDAS -->
+  <section class="stores" id="tiendas">
+    <header class="stores__head">
+      <p class="label">Stores</p>
+      <h2 class="h2">Nine stores.<br>One near you.</h2>
+      <p class="stores__today" data-today></p>
+    </header>
+    <div class="stores__grid">
+      <ol class="stores__list" data-stores></ol>
+      <div class="map" data-map>
+        <div class="map__cookie">
+          <div class="map__canvas" data-map-canvas role="region" aria-label="Map of our stores in Madrid"></div>
+          <div class="map__texture" aria-hidden="true"></div>
+          <div class="map__zoom">
+            <button type="button" data-map-zoom="1" aria-label="Zoom in">+</button>
+            <button type="button" data-map-zoom="-1" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+        <div class="map__card" data-map-card aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRANQUICIAS TEASER -->
+  <section class="franchise-teaser">
+    <div class="ft__photo"><img src="../assets/img/photos/cookies-slate.jpg" alt="Trays of cookies seen from above" loading="lazy"></div>
+    <div class="ft__copy">
+      <p class="label">Franchising</p>
+      <h2 class="h2">The next Lab<br>could be yours.</h2>
+      <ul class="facts">
+        <li><b>9</b><span>stores in the Madrid region</span></li>
+        <li><b>1st</b><span>artisan American bakery in Spain</span></li>
+        <li><b>USA</b><span>Part of the Taste of America group</span></li>
+      </ul>
+      <a class="btn btn--amber magnetic" href="franquicias.html">Tell me more</a>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="insta">
+    <a class="insta__head" href="https://www.instagram.com/thecookielab_es/" target="_blank" rel="noopener">
+      <span class="label">Follow us</span><span class="insta__handle">@thecookielab_es</span>
+    </a>
+    <div class="insta__row">
+      <img src="../assets/img/photos/chip-mug.jpg" alt="Chocolate cookie next to a The Cookie Lab mug" loading="lazy">
+      <img src="../assets/img/photos/box-open.jpg" alt="Open The Cookie Lab box with wrapped cookies" loading="lazy">
+      <img src="../assets/img/photos/cookies-close.jpg" alt="Close-up of chocolate chunk cookies" loading="lazy">
+      <img src="../assets/img/photos/box-bag.jpg" alt="The Cookie Lab box and cookie bag" loading="lazy">
+      <img src="../assets/img/photos/chocolate-chunks.jpg" alt="Dark chocolate cookies with white chocolate chips" loading="lazy">
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="ftr__word" aria-label="The Cookie Lab">
+    <span>The&nbsp;C</span><img class="ftr__o" src="../assets/img/cookies/milk-chip.png" alt=""><img class="ftr__o" src="../assets/img/cookies/original-chip-pecan.png" alt=""><span>kie&nbsp;Lab</span>
+  </div>
+  <div class="ftr__cols">
+    <div><p class="label">Hours</p><p>Mon–Fri 9 am–9 pm<br>Saturday 10 am–9 pm<br>Sunday 11 am–3 pm</p></div>
+    <div><p class="label">Contact</p><p><a href="mailto:cookie@thecookielab.es">cookie@thecookielab.es</a><br><a href="https://www.instagram.com/thecookielab_es/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/thecookielab1/" target="_blank" rel="noopener">Facebook</a></p></div>
+    <div><p class="label">Shop</p><p><a href="#caja">Build your box</a><br><a href="#carta">Menu</a><br><a href="franquicias.html">Franchising</a><br><a href="nosotros.html">About us</a> · <a href="nosotros.html#prensa">Press</a></p></div>
+    <div><p class="label">Legal</p><p><a href="https://thecookielab.es/envios/">Shipping</a><br><a href="https://thecookielab.es/aviso-legal/">Legal notice</a><br><a href="https://thecookielab.es/politica-de-privacidad/">Privacy</a> · <a href="https://thecookielab.es/politica-de-cookies/">Cookies</a></p></div>
+  </div>
+  <p class="label ftr__credit">© 2026 The Cookie Lab S.L. · Redesign concept by Falkoner Studios</p>
+</footer>
+
+<!-- Pedido -->
+<aside class="drawer" data-drawer aria-hidden="true" aria-label="Your order">
+  <div class="drawer__scrim" data-cart-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="drawer__head">
+      <h2 id="drawer-title" class="h3">Your order</h2>
+      <button type="button" class="drawer__close" data-cart-close aria-label="Close order">×</button>
+    </header>
+    <ul class="drawer__items" data-cart-items></ul>
+    <p class="drawer__empty" data-cart-empty>Nothing here yet. Start by <a href="#caja" data-cart-close>building a box</a>.</p>
+    <footer class="drawer__foot">
+      <p class="drawer__total"><span>Total</span><b data-cart-total>€0.00</b></p>
+      <a class="btn btn--dark btn--block" href="https://thecookielab.es/tienda-cookies/" target="_blank" rel="noopener">Checkout</a>
+      <p class="label drawer__note">Demo: checkout continues on the current online store.</p>
+    </footer>
+  </div>
+</aside>
+
+<div class="mbar">
+  <a class="btn btn--dark" href="#caja">Build your box</a>
+  <button type="button" class="mbar__cart" data-cart-open aria-label="View order"><span data-cart-count>0</span></button>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<div class="consent" data-consent hidden>
+  <p>We use technical cookies and, if you’re okay with it, analytics ones. The chocolate kind are sold separately.</p>
+  <div class="consent__btns">
+    <button type="button" data-consent-choice="reject">Decline</button>
+    <button type="button" data-consent-choice="accept">Accept</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="../assets/js/data.js?v=6"></script>
+<script src="../assets/js/main.js?v=6"></script>
+</body>
+</html>

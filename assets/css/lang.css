@@ -1,0 +1,100 @@
+/* =========================================================
+   The Cookie Lab — selector de idioma + aviso para angloparlantes
+   (lo genera assets/js/i18n.js; tokens de styles.css)
+   ========================================================= */
+
+/* ---------- Selector ES / EN (píldora) ---------- */
+.lang {
+  display: inline-flex; align-items: center; gap: 2px; flex: none;
+  padding: 3px; border-radius: 999px;
+  background: rgba(35, 18, 10, .07);
+}
+.lang__opt {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 34px; padding: 0 11px 0 9px; border-radius: 999px;
+  font-family: var(--f-mono); font-size: .74rem; font-weight: 500; letter-spacing: .08em; line-height: 1;
+  color: var(--cacao); text-decoration: none; opacity: .62;
+  transition: background-color .25s var(--ease), opacity .25s var(--ease), box-shadow .25s var(--ease);
+}
+.lang__opt:hover { opacity: 1; background: rgba(232, 161, 26, .25); }
+.lang__opt[aria-current] {
+  opacity: 1; background: var(--leche);
+  box-shadow: 0 4px 12px -6px rgba(35, 18, 10, .45), 0 0 0 1px rgba(35, 18, 10, .06);
+}
+.lang__opt:focus-visible { outline: 2px solid var(--horno); outline-offset: 2px; }
+.lang__flag {
+  display: block; flex: none; width: 22px; height: 15px; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(35, 18, 10, .14);
+}
+
+/* En la cabecera: logo · nav · [idioma][carrito] */
+.hdr:has([data-lang-switch]) .hdr__nav { margin-left: auto; }
+.hdr [data-lang-switch] { margin-left: auto; margin-right: -8px; }
+
+/* Sin nav: solo banderas (el código sigue ahí para lectores de pantalla) */
+@media (max-width: 1080px) {
+  .lang__opt { padding: 0 8px; gap: 0; }
+  .lang__code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 860px) {
+  .lang__opt { height: 30px; padding: 0 6px; }
+  .lang__flag { width: 20px; height: 14px; }
+}
+/* Móvil estrecho: solo la bandera del otro idioma, para no empujar el carrito */
+@media (max-width: 420px) {
+  .hdr:has([data-lang-switch]) { gap: 12px; }
+  .hdr:has([data-lang-switch]) .hdr__logo img { width: 100px; }
+  .hdr [data-lang-switch] { margin-right: -4px; padding: 0; background: none; }
+  .hdr .lang__opt[aria-current] { display: none; }
+  .hdr .lang__opt { opacity: 1; height: 34px; padding: 0 7px; background: rgba(35, 18, 10, .07); }
+}
+
+/* ---------- Aviso «Hey there! Prefer English?» ----------
+   Escritorio: abajo a la derecha (el toast va al centro y el aviso de cookies a la izquierda).
+   Móvil (≤860px): arriba, bajo la cabecera, lejos de la .mbar, el toast y el aviso de cookies. */
+.lang-hint {
+  position: fixed; right: 16px; bottom: 16px; z-index: 72;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px;
+  width: min(330px, calc(100% - 32px)); padding: 14px 14px 14px 16px;
+  background: var(--leche); color: var(--cacao); border-radius: 22px;
+  box-shadow: 0 24px 50px -24px rgba(35, 18, 10, .6), 0 0 0 1.5px rgba(35, 18, 10, .08);
+  font-size: .92rem;
+  opacity: 0; transform: translateY(24px) rotate(-1.5deg); visibility: hidden;
+  transition: opacity .45s var(--ease), transform .6s var(--ease), visibility 0s .6s;
+}
+.lang-hint.is-on {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity .45s var(--ease), transform .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+.lang-hint__flag { grid-row: 1 / 3; align-self: start; padding-top: 2px; }
+.lang-hint__flag .lang__flag { width: 30px; height: 20px; border-radius: 4px; }
+.lang-hint__txt { margin: 0; line-height: 1.3; }
+.lang-hint__txt b { font-family: var(--f-display); font-weight: 800; }
+.lang-hint__go {
+  grid-column: 2; justify-self: start;
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; margin-top: 6px;
+  border-radius: 999px; background: var(--cacao); color: var(--leche);
+  font-family: var(--f-display); font-weight: 700; font-size: .9rem; text-decoration: none;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.lang-hint__go:hover { background: var(--horno); color: var(--cacao); }
+.lang-hint__x {
+  grid-column: 3; grid-row: 1; align-self: start;
+  width: 30px; height: 30px; margin: -4px -4px 0 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--cacao); font-size: 1.3rem; line-height: 1;
+}
+.lang-hint__x:hover { background: rgba(35, 18, 10, .08); }
+.lang-hint__go:focus-visible, .lang-hint__x:focus-visible { outline: 2px solid var(--horno); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .lang-hint {
+    top: calc(var(--bar-h) + 10px + var(--hdr-h) + 10px); bottom: auto; right: 12px;
+    width: min(330px, calc(100% - 24px));
+    transform: translateY(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang__opt, .lang-hint, .lang-hint.is-on, .lang-hint__go { transition: none; }
+  .lang-hint { transform: none; }
+}

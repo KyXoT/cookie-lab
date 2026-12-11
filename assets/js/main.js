@@ -3,11 +3,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const D = window.LAB;
+  const I = window.LAB_I18N;
+  const t = I.t;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TOUCH = matchMedia('(pointer: coarse)').matches;
   const PAGE = document.body.dataset.page;
-  const euro = n => n.toFixed(2).replace('.', ',') + ' €';
-  const img = id => `assets/img/cookies/${id}.png`;
+  const euro = I.euro;
+  const img = id => I.asset(`assets/img/cookies/${id}.png`);
   const byId = Object.fromEntries(D.cookies.map(c => [c.id, c]));
   const rand = (a, b) => a + Math.random() * (b - a);
   const hasGsap = typeof window.gsap !== 'undefined';
@@ -86,17 +88,17 @@
         thumbs = `<img src="${img(it.id)}" alt="">`;
         title = byId[it.id].name; sub = `${it.qty} × ${euro(D.cookiePrice)}`;
       } else if (it.type === 'xmas') {
-        thumbs = `<img src="assets/img/navidad-box.png" alt="">`;
+        thumbs = `<img src="${I.asset('assets/img/navidad-box.png')}" alt="">`;
         title = D.xmas.name; sub = `${it.qty} × ${euro(D.xmas.price)}`;
       } else {
         thumbs = it.cookies.slice(0, 3).map(id => `<img src="${img(id)}" alt="">`).join('');
-        title = `Caja de ${it.size}${it.gift ? ' · regalo' : ''}`;
+        title = t(it.gift ? 'cart.boxGift' : 'cart.box', { n: it.size });
         const counts = {};
         it.cookies.forEach(id => counts[id] = (counts[id] || 0) + 1);
         sub = Object.entries(counts).map(([id, q]) => `${q}× ${byId[id].short}`).join(', ');
       }
       li.innerHTML = `<div class="drawer__thumbs">${thumbs}</div>
-        <div><h3>${title}</h3><p>${sub}</p><button type="button" class="rm" data-rm="${i}">Quitar</button></div>
+        <div><h3>${title}</h3><p>${sub}</p><button type="button" class="rm" data-rm="${i}">${t('cart.remove')}</button></div>
         <b>${euro(itemPrice(it))}</b>`;
       list.appendChild(li);
     });
@@ -271,21 +273,21 @@
     if (track) {
       track.innerHTML = D.cookies.map(c => `
         <article class="card">
-          <div class="card__top"><p class="label">Fórmula Nº ${c.n}</p></div>
-          <div class="card__img"><img src="${img(c.id)}" alt="Cookie ${c.name}" loading="lazy"></div>
+          <div class="card__top"><p class="label">${t('menu.formula', { n: c.n })}</p></div>
+          <div class="card__img"><img src="${img(c.id)}" alt="${t('menu.alt', { name: c.name })}" loading="lazy"></div>
           <h3>${c.name}</h3>
           <p class="card__tags">${c.tags.join(' · ')}</p>
           <div class="card__row"><span class="price">${euro(D.cookiePrice)}</span>
-            <button type="button" class="btn-add" data-add="${c.id}" aria-label="Añadir ${c.name} al pedido">Añadir</button></div>
+            <button type="button" class="btn-add" data-add="${c.id}" aria-label="${t('menu.addAria', { name: c.name })}">${t('menu.add')}</button></div>
         </article>`).join('');
       track.addEventListener('click', e => {
         const b = e.target.closest('[data-add]');
         if (!b) return;
         const id = b.dataset.add;
         flyToCart(b.closest('.card').querySelector('.card__img img'), img(id));
-        addToCart({ type: 'cookie', id }, `${byId[id].short} añadida al pedido`);
-        b.classList.add('is-added'); b.textContent = 'Añadida ✓';
-        setTimeout(() => { b.classList.remove('is-added'); b.textContent = 'Añadir'; }, 1500);
+        addToCart({ type: 'cookie', id }, t('toast.cookie', { name: byId[id].short }));
+        b.classList.add('is-added'); b.textContent = t('menu.added');
+        setTimeout(() => { b.classList.remove('is-added'); b.textContent = t('menu.add'); }, 1500);
       });
     }
 
@@ -305,7 +307,8 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', pin: true, scrub: .7 }
     });
     heroTl
-      .to('.hero__label, .hero__foot, .hero__scroll', { opacity: 0, y: -20, duration: .25 }, 0)
+      .to('.hero__label', { opacity: 0, y: -12, duration: .05 }, 0) // se va al primer gesto: no debe quedar bajo la cabecera
+      .to('.hero__foot, .hero__scroll', { opacity: 0, y: -20, duration: .25 }, 0)
       .to('.hero__line--a', { yPercent: -60, opacity: 0, duration: .6 }, 0)
       .to('.hero__line--b', { yPercent: 60, opacity: 0, duration: .6 }, 0)
       .to('.half--l', { xPercent: -80, yPercent: 6, rotation: -22, duration: 1, ease: 'power2.inOut' }, .08)
@@ -414,7 +417,7 @@
     const flavors = $('[data-flavors]'), giftEl = $('[data-gift]');
     let size = 6, slots = [];
 
-    flavors.innerHTML = D.cookies.map(c => `<button type="button" class="flavor" data-flavor="${c.id}" aria-label="Añadir ${c.name} a la caja"><img src="${img(c.id)}" alt="" loading="lazy"><span>${c.short}</span></button>`).join('');
+    flavors.innerHTML = D.cookies.map(c => `<button type="button" class="flavor" data-flavor="${c.id}" aria-label="${t('box.flavorAria', { name: c.name })}"><img src="${img(c.id)}" alt="" loading="lazy"><span>${c.short}</span></button>`).join('');
 
     function render() {
       box.dataset.size = size;
@@ -424,26 +427,26 @@
         s.type = 'button'; s.className = 'slot'; s.dataset.i = i;
         if (slots[i]) {
           s.classList.add('is-full');
-          s.setAttribute('aria-label', `Quitar ${byId[slots[i]].name} de la caja`);
+          s.setAttribute('aria-label', t('box.slotFull', { name: byId[slots[i]].name }));
           s.innerHTML = `<img src="${img(slots[i])}" alt="">`;
-        } else { s.setAttribute('aria-label', 'Hueco vacío'); s.tabIndex = -1; }
+        } else { s.setAttribute('aria-label', t('box.slotEmpty')); s.tabIndex = -1; }
         grid.appendChild(s);
       }
       update();
     }
     function update() {
       const left = size - slots.length;
-      countEl.textContent = `${slots.length} / ${size} cookies`;
+      countEl.textContent = t('box.count', { n: slots.length, size });
       $$('.flavor', flavors).forEach(b => b.disabled = left === 0);
-      if (left > 0) { addBtn.disabled = true; addBtn.textContent = `Te faltan ${left} cookie${left > 1 ? 's' : ''}`; }
-      else { addBtn.disabled = false; addBtn.textContent = `Añadir caja al pedido · ${euro(D.boxes[size])}`; }
+      if (left > 0) { addBtn.disabled = true; addBtn.textContent = t(left > 1 ? 'box.left.other' : 'box.left.one', { n: left }); }
+      else { addBtn.disabled = false; addBtn.textContent = t('box.add', { price: euro(D.boxes[size]) }); }
       $$('[data-sizes] button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.size === size)));
     }
     function drop(i) {
       const el = grid.children[i]; if (!el) return;
       const im = el.querySelector('img');
       el.classList.add('is-full'); el.tabIndex = 0;
-      el.setAttribute('aria-label', `Quitar ${byId[slots[i]].name} de la caja`);
+      el.setAttribute('aria-label', t('box.slotFull', { name: byId[slots[i]].name }));
       if (!hasGsap || RM) return;
       gsap.fromTo(im, { y: -220, rotation: rand(-180, 180), scale: 1.25, opacity: 0 },
         { y: 0, rotation: rand(-20, 20), scale: 1, opacity: 1, duration: .75, ease: 'bounce.out' });
@@ -484,7 +487,7 @@
     addBtn.addEventListener('click', () => {
       if (slots.length !== size) return;
       flyToCart(box, img(slots[0]));
-      addToCart({ type: 'box', size, cookies: [...slots], gift: giftEl.checked, price: D.boxes[size] }, `Caja de ${size} añadida al pedido`);
+      addToCart({ type: 'box', size, cookies: [...slots], gift: giftEl.checked, price: D.boxes[size] }, t('toast.box', { n: size }));
       setTimeout(() => { slots = []; giftEl.checked = false; box.classList.remove('is-gift'); render(); }, 500);
     });
     render();
@@ -499,7 +502,7 @@
       const pad = n => String(n).padStart(2, '0');
       const tick = () => {
         let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-        if (s === 0) { cd.innerHTML = '<p class="label">¡Feliz Navidad!</p>'; return; }
+        if (s === 0) { cd.innerHTML = `<p class="label">${t('xmas.done')}</p>`; return; }
         out('d').textContent = Math.floor(s / 86400); s %= 86400;
         out('h').textContent = pad(Math.floor(s / 3600)); s %= 3600;
         out('m').textContent = pad(Math.floor(s / 60));
@@ -509,8 +512,8 @@
     }
     const xb = $('[data-add-xmas]');
     xb && xb.addEventListener('click', () => {
-      flyToCart($('.xmas__box'), 'assets/img/navidad-box.png');
-      addToCart({ type: 'xmas', id: D.xmas.id }, 'Caja Navidad añadida al pedido');
+      flyToCart($('.xmas__box'), I.asset('assets/img/navidad-box.png'));
+      addToCart({ type: 'xmas', id: D.xmas.id }, t('toast.xmas'));
     });
 
     /* Azúcar glas cayendo */
@@ -549,10 +552,10 @@
   function openStatus() {
     const { day, h } = madridNow();
     const [o, c] = D.hours[day];
-    if (h >= o && h < c) return { open: true, text: `Abierto ahora · hasta las ${c}:00` };
-    if (h < o) return { open: false, text: `Cerrado · abre hoy a las ${o}:00` };
+    if (h >= o && h < c) return { open: true, text: t('store.openNow', { h: I.hour(c) }) };
+    if (h < o) return { open: false, text: t('store.opensToday', { h: I.hour(o) }) };
     const [o2] = D.hours[(day + 1) % 7];
-    return { open: false, text: `Cerrado · abre mañana a las ${o2}:00` };
+    return { open: false, text: t('store.opensTomorrow', { h: I.hour(o2) }) };
   }
   const directions = s => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('The Cookie Lab ' + s.addr + ', ' + s.city)}`;
   function initStores() {
@@ -565,9 +568,9 @@
     list.innerHTML = D.stores.map((s, i) => `
       <li class="store" data-store="${i}">
         <span class="store__n">${String(i + 1).padStart(2, '0')}</span>
-        <button type="button" class="store__name" data-pick="${i}" aria-label="Ver ${s.name} en el mapa">${s.name}</button>
+        <button type="button" class="store__name" data-pick="${i}" aria-label="${t('store.pickAria', { name: s.name })}">${s.name}</button>
         <p class="store__addr">${s.addr}${s.city !== 'Madrid' ? ', ' + s.city : ''}</p>
-        <a class="store__go" href="${directions(s)}" target="_blank" rel="noopener">Cómo llegar ↗</a>
+        <a class="store__go" href="${directions(s)}" target="_blank" rel="noopener">${t('store.directions')}</a>
       </li>`).join('');
 
     initMap(list, st);
@@ -614,22 +617,22 @@
     }
     function renderCard(i) {
       if (i < 0) {
-        card.innerHTML = `<div class="mc__intro"><p class="label">9 tiendas · Comunidad de Madrid</p>
-          <p class="mc__hint">Toca una cookie del mapa o una tienda de la lista y te llevamos hasta ella.</p></div>`;
+        card.innerHTML = `<div class="mc__intro"><p class="label">${t('map.intro')}</p>
+          <p class="mc__hint">${t('map.hint')}</p></div>`;
         return;
       }
       const s = D.stores[i];
       card.innerHTML = `
         <img class="mc__img" src="${img(s.cookie)}" alt="">
         <div class="mc__body">
-          <p class="label">Tienda ${String(i + 1).padStart(2, '0')} · ${s.area}</p>
+          <p class="label">${t('map.store', { n: String(i + 1).padStart(2, '0'), area: s.area })}</p>
           <h3 class="mc__name">${s.name}</h3>
           <p class="mc__addr">${s.addr}, ${s.city}</p>
           <p class="mc__status"><span class="dot ${st.open ? 'dot--open' : ''}"></span>${st.text}</p>
         </div>
         <div class="mc__actions">
-          <a class="btn btn--dark" href="${directions(s)}" target="_blank" rel="noopener">Cómo llegar ↗</a>
-          <button type="button" class="link-btn" data-map-all>Ver las 9</button>
+          <a class="btn btn--dark" href="${directions(s)}" target="_blank" rel="noopener">${t('store.directions')}</a>
+          <button type="button" class="link-btn" data-map-all>${t('map.all')}</button>
         </div>`;
       if (hasGsap && !RM) {
         gsap.from(card.children, { y: 18, opacity: 0, stagger: .06, duration: .5, ease: 'power3.out' });
@@ -682,12 +685,12 @@
         e.preventDefault();
         const data = new FormData(form);
         const missing = ['nombre', 'email', 'telefono', 'ciudad'].filter(k => !String(data.get(k) || '').trim());
-        if (missing.length) { err.textContent = 'Completa nombre, email, teléfono y ciudad para que podamos llamarte.'; form.querySelector(`[name="${missing[0]}"]`).focus(); return; }
-        if (!/^\S+@\S+\.\S+$/.test(data.get('email'))) { err.textContent = 'Revisa el email: falta la @ o el dominio.'; form.email.focus(); return; }
-        if (!data.get('privacidad')) { err.textContent = 'Acepta la política de privacidad para enviar la solicitud.'; return; }
+        if (missing.length) { err.textContent = t('fr.missing'); form.querySelector(`[name="${missing[0]}"]`).focus(); return; }
+        if (!/^\S+@\S+\.\S+$/.test(data.get('email'))) { err.textContent = t('fr.email'); form.email.focus(); return; }
+        if (!data.get('privacidad')) { err.textContent = t('fr.privacy'); return; }
         err.textContent = '';
         const name = String(data.get('nombre')).trim().split(' ')[0];
-        form.innerHTML = `<div class="form__ok"><img src="${img('original-chip-pecan')}" alt=""><h3 class="h3">Así se vería, ${name}.</h3><p>Esto es una demo y la solicitud no se ha enviado. En la versión final llegaría directamente a The Cookie Lab.</p></div>`;
+        form.innerHTML = `<div class="form__ok"><img src="${img('original-chip-pecan')}" alt=""><h3 class="h3">${t('fr.okTitle', { name })}</h3><p>${t('fr.okText')}</p></div>`;
         if (hasGsap && !RM) gsap.from('.form__ok', { scale: .9, opacity: 0, duration: .6, ease: 'back.out(2)' });
       });
     }

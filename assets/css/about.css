@@ -135,6 +135,7 @@
   font-family: var(--f-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase;
   font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: .9; color: var(--horno); margin: 0 0 12px;
 }
+.chap__seal { --toa-s: 138px; margin: 30px 0 0 6px; }
 .chap__founder p:last-child { margin: 0; color: rgba(255,247,232,.85); font-size: 1rem; }
 
 /* ===== 3 · Ingredientes ===== */
@@ -166,19 +167,21 @@
 .about__ing-hint::before { content: "↻ "; }
 
 .ing__grid {
-  list-style: none; margin: 0 auto; padding: 0; max-width: 1320px;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  list-style: none; margin: 0 auto; padding: 0; max-width: 1140px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; align-items: start;
   position: relative; z-index: 1;
 }
-.ing { flex: 0 0 calc((100% - 72px) / 5); perspective: 1400px; min-width: 0; }
-.ing:nth-child(even) { margin-top: 64px; }
-.ing--choc { --bg: var(--cacao-2); --fg: var(--leche); --ac: var(--horno); }
-.ing--vain { --bg: var(--leche-2); --fg: var(--cacao); --ac: var(--tostado); }
-.ing--cane { --bg: var(--kraft); --fg: var(--cacao); --ac: var(--cacao); }
-.ing--egg  { --bg: var(--horno); --fg: var(--cacao); --ac: var(--leche); }
-.ing--milk { --bg: var(--fresa); --fg: var(--cacao); --ac: var(--leche); }
+.ing { perspective: 1400px; min-width: 0; }
+/* 3×3: la columna central baja un poco, para que la rejilla respire */
+.ing:nth-child(3n+2) { margin-top: 56px; }
+/* Tonos: rotan para que no haya dos iguales juntos (ni en fila ni en columna) */
+.ing--cacao { --bg: var(--cacao-2); --fg: var(--leche); --ac: var(--horno); }
+.ing--crema { --bg: var(--leche-2); --fg: var(--cacao); --ac: var(--tostado); }
+.ing--kraft { --bg: var(--kraft); --fg: var(--cacao); --ac: var(--cacao); }
+.ing--horno { --bg: var(--horno); --fg: var(--cacao); --ac: var(--leche); }
+.ing--fresa { --bg: var(--fresa); --fg: var(--cacao); --ac: var(--leche); }
 
-.ing__card { display: block; position: relative; aspect-ratio: 3 / 4.3; border-radius: 24px; transform-style: preserve-3d; outline-offset: 6px; }
+.ing__card { display: block; position: relative; aspect-ratio: 3 / 4.2; border-radius: 24px; transform-style: preserve-3d; outline-offset: 6px; }
 .ing__card:focus-visible { outline: 3px solid var(--horno); outline-offset: 6px; border-radius: 24px; }
 .ing__inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.34, 1.36, .5, 1); }
 .ing__card.is-flipped .ing__inner { transform: rotateY(180deg); }
@@ -192,7 +195,7 @@
   box-shadow: 0 30px 60px -30px rgba(0,0,0,.75);
 }
 .ing__front { background: var(--bg); color: var(--fg); }
-.ing--choc .ing__front { box-shadow: inset 0 0 0 1.5px rgba(255,247,232,.14), 0 30px 60px -30px rgba(0,0,0,.75); }
+.ing--cacao .ing__front { box-shadow: inset 0 0 0 1.5px rgba(255,247,232,.14), 0 30px 60px -30px rgba(0,0,0,.75); }
 .ing__front::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 48%, transparent 66%);
@@ -209,13 +212,9 @@
 }
 .ing__stamp::before { content: ""; position: absolute; inset: 21%; border: 2px dashed currentColor; border-radius: 50%; opacity: .75; }
 .ing__stamp::after { content: ""; position: absolute; inset: 1%; border: 2px solid currentColor; border-radius: 50%; }
-.ing__stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: currentColor; animation: spin 30s linear infinite; }
-.ing__stamp text { font-family: var(--f-mono); font-size: 14.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
-.ing__stamp b {
-  position: relative; color: var(--fg);
-  font-family: var(--f-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase;
-  font-size: clamp(2.4rem, 3.6vw, 3.6rem); line-height: 1;
-}
+.ing__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: currentColor; animation: spin 30s linear infinite; }
+.ing__ring text { font-family: var(--f-mono); font-size: 14.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+.ing__icon { position: relative; width: 38%; height: auto; aspect-ratio: 1; color: var(--fg); overflow: visible; }
 .ing__name {
   font-family: var(--f-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase;
   font-size: clamp(1.8rem, 2.5vw, 2.6rem); line-height: .86; margin: 16px 0 8px;
@@ -261,10 +260,15 @@
 .about__ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
 /* ===== Responsive ===== */
-/* Por debajo de 1240px cinco cartas no caben con holgura: pasan a tres por fila */
-@media (max-width: 1240px) {
-  .ing { flex-basis: calc((100% - 36px) / 3); max-width: 340px; }
-  .ing:nth-child(even) { margin-top: 0; }
+/* Tablet: siguen tres por fila, con sello y textos más compactos */
+@media (max-width: 1100px) {
+  .ing__grid { gap: 22px 18px; }
+  .ing:nth-child(3n+2) { margin-top: 40px; }
+  .ing__card { aspect-ratio: 3 / 4.4; }
+  .ing__face { padding: 18px 18px 20px; }
+  .ing__stamp { width: 58%; }
+  .ing__name { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .ing__why { font-size: clamp(1.05rem, 1.7vw, 1.3rem); }
 }
 
 @media (max-width: 860px) {
@@ -294,15 +298,19 @@
   .about__ing-head .h2, .about__ing-lead, .about__ing-hint { grid-column: 1; grid-row: auto; }
   .about__ing-lead { margin-top: 22px; }
   .ing__grid {
-    flex-wrap: nowrap; justify-content: flex-start;
+    display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 18px;
     overflow-x: auto; scroll-snap-type: x mandatory;
     margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad) 34px;
     scroll-padding: 0 var(--pad);
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .ing__grid::-webkit-scrollbar { display: none; }
-  .ing { flex: 0 0 72vw; max-width: 320px; scroll-snap-align: center; margin-top: 0; }
-  .ing:nth-child(even) { margin-top: 0; }
+  .ing { flex: 0 0 72vw; max-width: 320px; scroll-snap-align: center; }
+  .ing:nth-child(3n+2) { margin-top: 0; }
+  .ing__card { aspect-ratio: 3 / 4.3; }
+  .ing__stamp { width: 66%; }
+  .ing__name { font-size: 1.9rem; }
+  .ing__why { font-size: 1.15rem; }
 
   /* Cierre */
   .about__close { padding: 110px var(--pad) 130px; }
@@ -316,6 +324,6 @@
 
 /* ===== Movimiento reducido ===== */
 @media (prefers-reduced-motion: reduce) {
-  .about__marquee, .about__badge svg, .about__seal svg, .ing__stamp svg { animation: none; }
+  .about__marquee, .about__badge svg, .about__seal svg, .ing__ring { animation: none; }
   .ing__inner { transition: none; }
 }

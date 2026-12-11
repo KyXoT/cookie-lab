@@ -8,11 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="es" href="https://kyxot.github.io/cookie-lab/">
+  <link rel="alternate" hreflang="en" href="https://kyxot.github.io/cookie-lab/en/">
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <link rel="preload" as="image" href="assets/img/cookies/original-chip-pecan.png">
-  <script src="assets/js/gate.js?v=4"></script>
+  <link rel="stylesheet" href="assets/css/lang.css?v=1">
+  <script src="assets/js/i18n.js?v=2"></script>
+  <script src="assets/js/gate.js?v=5"></script>
 </head>
 <body class="is-loading" data-page="home">
 
@@ -41,6 +45,7 @@
     <a href="nosotros.html">Nosotros</a>
     <a href="franquicias.html">Franquicias</a>
   </nav>
+  <div class="hdr__lang" data-lang-switch></div>
   <button class="hdr__cart magnetic" type="button" data-cart-open>
     <span>Pedido</span><span class="cart-count" data-cart-count>0</span>
   </button>
@@ -71,6 +76,10 @@
       </div>
 
       <div class="hero__foot">
+        <div class="toa-seal toa-seal--ribbon-sm">
+          <svg class="toa-seal__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><path id="toa-ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#toa-ring">Las tiendas de productos americanos ★</textPath></text></svg>
+          <span class="toa-seal__core"><span class="toa-seal__star" aria-hidden="true">★</span><span class="toa-seal__kicker">De los fundadores de</span> <span class="toa-seal__name">Taste of America</span><span class="sr-only">, las tiendas de productos americanos</span></span>
+        </div>
         <p class="hero__lead">Recetas de familias americanas, el mejor chocolate y huevos de corral de proximidad. Horneadas para Madrid.</p>
         <div class="hero__ctas">
           <a class="btn btn--dark magnetic" href="#caja">Arma tu caja</a>
@@ -111,10 +120,19 @@
       <article class="step">
         <p class="label step__n">Paso 2 · Los ingredientes</p>
         <h3 class="h3">Todos de calidad.</h3>
-        <p>Las mejores harinas, el chocolate más fino de la tradición americana y huevos de corral de proximidad.</p>
-        <ul class="chips">
-          <li>Harina</li><li>Chocolate americano</li><li>Huevos de corral</li><li>Pecanas</li><li>Mantequilla de cacahuete</li>
+        <p>Cada uno, elegido por su origen.</p>
+        <ul class="ingr" role="list">
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-harina"/></svg><span class="ingr__text"><strong class="ingr__name">Harina</strong> <span class="ingr__origin">de repostería calidad Extra nacional</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-chocolate"/></svg><span class="ingr__text"><strong class="ingr__name">Chocolate</strong> <span class="ingr__origin">Guittard de San Francisco</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-vainilla"/></svg><span class="ingr__text"><strong class="ingr__name">Vainilla</strong> <span class="ingr__origin">Nielsen-Massey de Madagascar</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-azucar"/></svg><span class="ingr__text"><strong class="ingr__name">Azúcar moreno</strong> <span class="ingr__origin">tropical</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-canela"/></svg><span class="ingr__text"><strong class="ingr__name">Canela</strong> <span class="ingr__origin">asiática de Vietnam</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-pecana"/></svg><span class="ingr__text"><strong class="ingr__name">Nuez pecana</strong> <span class="ingr__origin">de Georgia</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-leche"/></svg><span class="ingr__text"><strong class="ingr__name">Leche fresca</strong> <span class="ingr__origin">de granja local</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-mantequilla"/></svg><span class="ingr__text"><strong class="ingr__name">Mantequilla</strong> <span class="ingr__origin">premium de granja local</span></span></li>
+          <li class="ingr__item"><svg class="ingr__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/img/icons/ingredients.svg#ing-huevo"/></svg><span class="ingr__text"><strong class="ingr__name">Huevos</strong> <span class="ingr__origin">de corral de proximidad</span></span></li>
         </ul>
+        <a class="ingr__more" href="nosotros.html#ingredientes">De dónde viene cada uno <span aria-hidden="true">→</span></a>
       </article>
       <article class="step">
         <p class="label step__n">Paso 3 · El horno</p>
@@ -357,7 +375,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

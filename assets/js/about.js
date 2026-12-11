@@ -214,27 +214,48 @@
       });
     }
 
+    /* Reparto de cartas: cada fila entra cuando llega a pantalla (ScrollTrigger.batch).
+       El disparador es el <li> (sin transformar); se mueve la carta y se funde el <li>. */
     const grid = $('.ing__grid');
     if (grid) {
       const lis = $$('.ing', grid);
-      const inners = $$('.ing__inner', grid);
-      const stamps = $$('.ing__stamp', grid);
-      const rots = [-14, 8, -6, 12, -10];
+      const rots = [-14, 8, -6, 12, -10, 7, -9, 11, -5];
+      const parts = li => ({ card: $('.ing__card', li), inner: $('.ing__inner', li), stamp: $('.ing__stamp', li) });
 
-      inners.forEach(inner => { inner.style.transition = 'none'; });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: grid, start: 'top 80%' } });
-      tl.from(lis, { y: 220, opacity: 0, rotation: i => rots[i % rots.length], duration: 1.1, ease: 'power4.out', stagger: .09 })
-        .fromTo(inners, { rotationY: -180 }, {
-          rotationY: 0, duration: 1.2, ease: 'back.out(1.2)', stagger: .09, clearProps: 'transform',
-          onComplete: () => inners.forEach(inner => { inner.style.transition = ''; })
-        }, .25);
+      lis.forEach((li, i) => {
+        const { card, inner } = parts(li);
+        if (!card || !inner) return;
+        inner.style.transition = 'none';
+        gsap.set(li, { opacity: 0 });
+        gsap.set(card, { y: 220, rotation: rots[i % rots.length] });
+        gsap.set(inner, { rotationY: -180 });
+      });
 
-      if (stamps.length) {
-        gsap.from(stamps, {
-          scale: .4, rotation: -60, opacity: 0, duration: 1, ease: 'back.out(1.8)', stagger: .09,
-          scrollTrigger: { trigger: grid, start: 'top 70%' }
+      const deal = batch => {
+        const fresh = batch.filter(li => !li.dataset.dealt);
+        if (!fresh.length) return;
+        fresh.forEach(li => { li.dataset.dealt = '1'; });
+        const cards = [], inners = [], stamps = [];
+        fresh.forEach(li => {
+          const p = parts(li);
+          if (p.card) cards.push(p.card);
+          if (p.inner) inners.push(p.inner);
+          if (p.stamp) stamps.push(p.stamp);
         });
-      }
+        const tl = gsap.timeline();
+        tl.to(fresh, { opacity: 1, duration: .5, ease: 'power1.out', stagger: .09 }, 0)
+          .to(cards, { y: 0, rotation: 0, duration: 1.1, ease: 'power4.out', stagger: .09 }, 0)
+          .to(inners, {
+            rotationY: 0, duration: 1.2, ease: 'back.out(1.2)', stagger: .09, clearProps: 'transform',
+            onComplete: () => inners.forEach(inner => { inner.style.transition = ''; })
+          }, .25);
+        if (stamps.length) {
+          tl.from(stamps, { scale: .4, rotation: -60, opacity: 0, duration: 1, ease: 'back.out(1.8)', stagger: .09 }, .45);
+        }
+      };
+
+      /* onEnterBack/onLeave cubren cargas a media página (p. ej. con #prensa); deal() solo reparte una vez */
+      ScrollTrigger.batch(lis, { start: 'top 88%', onEnter: deal, onEnterBack: deal, onLeave: deal });
     }
   }
 

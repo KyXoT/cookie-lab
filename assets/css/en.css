@@ -1,0 +1,49 @@
+/* =========================================================
+   The Cookie Lab — toque americano (solo páginas en /en/)
+   Se enlaza después de styles.css / about.css / press.css / lang.css.
+   Discreto: cinta de barras y estrellas en el sello de Taste of America,
+   estrellas junto al label del hero y en el marquee.
+   ========================================================= */
+
+:root {
+  --usa-navy: #1F2A5A;
+  --usa-red: #C8102E;
+  /* Cinta de barras y estrellas (mismo dibujo que la bandera del selector, en miniatura) */
+  --usa-ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Crect width='40' height='10' fill='%23FFF7E8'/%3E%3Cpath fill='%23C8102E' d='M12 0h28v2H12zM12 4h28v2H12zM12 8h28v2H12z'/%3E%3Crect width='12' height='10' fill='%231F2A5A'/%3E%3Cpath fill='%23FFF7E8' d='M6 1.8l.76 2.15 2.28.06-1.8 1.39.64 2.19L6 6.3 4.12 7.59l.64-2.19-1.8-1.39 2.28-.06z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Sello «From the founders of Taste of America» ----------
+   «The American grocery stores ★» tiene 29 caracteres frente a los 37 del español:
+   se abre el espaciado para que el anillo cierre el círculo (r = 76 → ~477 unidades). */
+.toa-seal { --toa-ls: .6em; }
+
+/* La estrella de arriba se convierte en una cinta de barras y estrellas (mismo hueco, mismo alto) */
+.toa-seal__star { display: none; }
+.toa-seal__core::before {
+  content: ""; display: block; flex: none;
+  width: 2.9em; height: .74em;
+  border-radius: 2px;
+  background: var(--usa-ribbon) center / 100% 100% no-repeat;
+  box-shadow: 0 0 0 1px rgba(35, 18, 10, .2);
+}
+/* Móvil: el sello de la home pasa a cinta horizontal; la banderita abre la línea */
+@media (max-width: 860px) {
+  .toa-seal--ribbon-sm .toa-seal__core::before { align-self: center; width: 2.3em; height: .6em; }
+}
+
+/* ---------- Hero: estrellas a los lados del label ---------- */
+.hero__label::before,
+.hero__label::after {
+  content: "★"; display: inline-block;
+  font-size: .95em; line-height: 1; vertical-align: .04em;
+}
+.hero__label::before { color: var(--usa-navy); margin-right: .7em; }
+.hero__label::after { color: var(--usa-red); margin-left: .7em; }
+
+/* ---------- Marquee: una estrella antes de cada sabor (blanco roto / rojo alternos) ---------- */
+.marquee__item::before {
+  content: "★"; flex: none;
+  font-size: .42em; line-height: 1;
+  color: var(--leche); opacity: .9;
+}
+.marquee__item:nth-child(even)::before { color: #E5484D; }

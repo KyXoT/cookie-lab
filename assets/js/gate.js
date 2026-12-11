@@ -7,6 +7,7 @@
   var SALT = 'tcl-demo-2026:';
   var KEY = 'lab-demo-pass';
   var de = document.documentElement;
+  var I = window.LAB_I18N;
 
   try { if (sessionStorage.getItem('lab-bar-closed') !== '1') de.classList.add('has-bar'); }
   catch (e) { de.classList.add('has-bar'); }
@@ -39,14 +40,14 @@
     gate.setAttribute('aria-labelledby', 'gate-title');
     gate.innerHTML =
       '<form class="gate__box" novalidate>' +
-        '<img class="gate__cookie" src="assets/img/cookies/original-chip-pecan.png" alt="">' +
-        '<p class="label">Demo privada · Falkoner Studios</p>' +
+        '<img class="gate__cookie" src="' + I.asset('assets/img/cookies/original-chip-pecan.png') + '" alt="">' +
+        '<p class="label">' + I.t('gate.label') + '</p>' +
         '<h1 id="gate-title" class="gate__title">The Cookie Lab</h1>' +
-        '<p class="gate__lead">Introduce la contraseña para ver la propuesta de rediseño.</p>' +
+        '<p class="gate__lead">' + I.t('gate.lead') + '</p>' +
         '<div class="gate__row">' +
-          '<label class="sr-only" for="gate-pass">Contraseña</label>' +
-          '<input id="gate-pass" type="password" autocomplete="current-password" placeholder="Contraseña">' +
-          '<button class="btn btn--amber" type="submit">Entrar</button>' +
+          '<label class="sr-only" for="gate-pass">' + I.t('gate.pass') + '</label>' +
+          '<input id="gate-pass" type="password" autocomplete="current-password" placeholder="' + I.t('gate.pass') + '">' +
+          '<button class="btn btn--amber" type="submit">' + I.t('gate.submit') + '</button>' +
         '</div>' +
         '<p class="gate__error" role="alert"></p>' +
       '</form>';
@@ -58,11 +59,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var pass = input.value.trim();
-      if (!pass) { err.textContent = 'Escribe la contraseña para entrar.'; return; }
-      if (!window.crypto || !crypto.subtle) { err.textContent = 'Abre la demo con https para poder entrar.'; return; }
+      if (!pass) { err.textContent = I.t('gate.empty'); return; }
+      if (!window.crypto || !crypto.subtle) { err.textContent = I.t('gate.https'); return; }
       crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + pass)).then(function (buf) {
         if (hex(buf) !== HASH) {
-          err.textContent = 'Contraseña incorrecta. Pídesela a Falkoner Studios.';
+          err.textContent = I.t('gate.wrong');
           form.classList.remove('is-wrong'); void form.offsetWidth; form.classList.add('is-wrong');
           input.select();
           return;
