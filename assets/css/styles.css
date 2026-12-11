@@ -941,3 +941,35 @@ html.is-locked body > *:not(.gate):not(.cursor):not(script) { visibility: hidden
   .hero__ctas { flex-wrap: nowrap; gap: 8px; }
   .hero__ctas .btn { padding: 0 18px; font-size: 1rem; }
 }
+
+/* ---------- Pantallas bajas (portátiles 13-14", con la barra DEMO) ----------
+   Hero, carta y caja se dimensionaban solo por ancho: en 1512×855 el titular
+   se metía bajo el header y la carta fijada medía más que la pantalla.
+   Aquí todo lo que vive dentro de un "pin" se limita también por alto. */
+@media (min-width: 861px) {
+  .h2 { font-size: clamp(2.8rem, min(7.4vw, 11.5svh), 7rem); }
+
+  /* Hero: titular y galleta se centran en el hueco que queda bajo el header + etiqueta */
+  .hero__stage { --hero-top: calc(var(--hdr-h) + var(--bar-h) + 70px); --hero-bot: 110px; }
+  .hero__title {
+    top: var(--hero-top); bottom: var(--hero-bot);
+    font-size: clamp(4.2rem, min(15.5vw, 21svh), 16rem);
+    gap: min(30vmin, 300px, 26svh);
+  }
+  .hero__cookie { --s: min(52vmin, 560px, 48svh); top: var(--hero-top); bottom: var(--hero-bot); }
+
+  /* Carta: la sección fijada nunca más alta que la pantalla */
+  .menu__pin { height: 100vh; height: 100svh; min-height: 0; padding: calc(var(--hdr-h) + var(--bar-h) + 30px) 0 22px; }
+  .menu__head { margin-bottom: clamp(14px, 3svh, 40px); }
+  .card__img { width: min(88%, max(110px, calc(100svh - var(--bar-h) - 660px))); margin: 6px auto 12px; }
+
+  /* Arma tu caja: cabecera libre del header y caja que cabe entera */
+  .builder { padding-top: calc(var(--hdr-h) + var(--bar-h) + 50px); }
+  .builder__head { margin-bottom: clamp(20px, 4svh, 56px); }
+  .builder__stage { top: calc(var(--hdr-h) + var(--bar-h) + 30px); }
+  .box { --fit: max(320px, calc((100svh - var(--bar-h) - 450px) * 1.28)); width: min(100%, 560px, var(--fit)); }
+  .box[data-size="4"] { width: min(100%, 400px, var(--fit)); }
+  .stack__card { top: calc(var(--hdr-h) + var(--bar-h) + 30px + var(--i) * 26px); height: min(72svh, 640px, calc(100svh - var(--hdr-h) - var(--bar-h) - 140px)); }
+}
+/* Al entrar por enlace (nosotros.html#ingredientes) la etiqueta quedaba bajo el header */
+#ingredientes { scroll-margin-top: calc(var(--hdr-h) + var(--bar-h) - 20px); }
